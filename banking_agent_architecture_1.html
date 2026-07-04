@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakistani Banking Financial Insights Agent</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0f1e;
+    color: #e8eaf6;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #1a237e, #283593);
+    border: 1px solid #3949ab;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #90caf9;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  h1 span {
+    color: #42a5f5;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #7986cb;
+    font-weight: 300;
+  }
+
+  .diagram {
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+  }
+
+  /* ROW LAYOUT */
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 0;
+  }
+
+  .node {
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    position: relative;
+    min-width: 160px;
+  }
+
+  .node-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .node-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .node-sub {
+    font-size: 11px;
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+
+  /* USER NODE */
+  .node-user {
+    background: linear-gradient(135deg, #1b2a4a, #1e3a5f);
+    border: 1.5px solid #2196f3;
+  }
+  .node-user .node-label { color: #64b5f6; }
+  .node-user .node-title { color: #e3f2fd; }
+
+  /* AGENT NODE */
+  .node-agent {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    border: 2px solid #42a5f5;
+    min-width: 220px;
+    padding: 24px 28px;
+    box-shadow: 0 0 30px rgba(66, 165, 245, 0.2);
+  }
+  .node-agent .node-label { color: #90caf9; }
+  .node-agent .node-title { font-size: 16px; color: #ffffff; }
+
+  /* TOOL NODE */
+  .node-tool {
+    background: linear-gradient(135deg, #0d2137, #0a3d5c);
+    border: 1.5px solid #0288d1;
+  }
+  .node-tool .node-label { color: #4fc3f7; }
+  .node-tool .node-title { color: #e1f5fe; }
+
+  /* DATA NODE */
+  .node-data {
+    background: linear-gradient(135deg, #1b3a2d, #1e4d3a);
+    border: 1.5px solid #43a047;
+    min-width: 140px;
+  }
+  .node-data .node-label { color: #81c784; }
+  .node-data .node-title { font-size: 12px; color: #e8f5e9; }
+
+  /* ARROWS */
+  .arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    color: #42a5f5;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .arrow-down {
+    display: flex;
+    justify-content: center;
+    color: #42a5f5;
+    font-size: 20px;
+    margin: 8px 0;
+    line-height: 1;
+  }
+
+  .arrow-label {
+    font-size: 9px;
+    color: #5c6bc0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 4px;
+  }
+
+  /* TECH STACK ROW */
+  .tech-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+
+  .tech-pill {
+    background: #111827;
+    border: 1px solid #1e3a5f;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    min-width: 120px;
+  }
+
+  .tech-pill .tech-icon {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .tech-pill .tech-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #90caf9;
+    display: block;
+  }
+
+  .tech-pill .tech-desc {
+    font-size: 10px;
+    color: #546e7a;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* DATA TABLES */
+  .tables-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 0;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #37474f;
+    margin: 20px 0 12px;
+  }
+
+  .divider {
+    width: 100%;
+    max-width: 900px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #1e3a5f, transparent);
+    margin: 30px 0;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #4fc3f7;
+    background: #0d1b2a;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 6px;
+  }
+
+  .flow-container {
+    background: #0d1525;
+    border: 1px solid #1a2744;
+    border-radius: 16px;
+    padding: 32px;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .kaggle-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #111827;
+    border: 1px solid #1e3a5f;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin-top: 30px;
+    font-size: 12px;
+    color: #546e7a;
+  }
+
+  .kaggle-badge span { color: #90caf9; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">Google × Kaggle AI Agents Intensive 2026</div>
+  <h1>Pakistani Banking <span>Financial Insights</span> Agent</h1>
+  <p class="subtitle">Agents for Business Track &nbsp;·&nbsp; Ali Mazhar</p>
+</div>
+
+<div class="flow-container">
+
+  <!-- USER -->
+  <div class="row">
+    <div class="node node-user">
+      <div class="node-label">Input</div>
+      <div class="node-title">👤 User / Analyst</div>
+      <div class="node-sub">Natural language question</div>
+      <div class="mono">"Which bank has highest deposits?"</div>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓ <span class="arrow-label">natural language query</span></div>
+
+  <!-- AGENT -->
+  <div class="row">
+    <div class="node node-agent">
+      <div class="node-label">🤖 Core Agent</div>
+      <div class="node-title">pak_banking_agent</div>
+      <div class="node-sub">Google ADK 2.3 · Gemini 2.0 Flash</div>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓ <span class="arrow-label">generates SQL query</span></div>
+
+  <!-- TOOL -->
+  <div class="row">
+    <div class="node node-tool">
+      <div class="node-label">🔧 Tool</div>
+      <div class="node-title">run_bigquery_query</div>
+      <div class="node-sub">Agent Tool · Executes SQL</div>
+    </div>
+  </div>
+
+  <div class="arrow-down">↓ <span class="arrow-label">query execution</span></div>
+
+  <!-- BIGQUERY -->
+  <div class="row">
+    <div class="node node-tool" style="min-width:220px; border-color: #00acc1;">
+      <div class="node-label" style="color:#4dd0e1;">☁️ Google BigQuery</div>
+      <div class="node-title" style="color:#e0f7fa;">sql-project-499120</div>
+      <div class="mono">pakistan_banking dataset</div>
+    </div>
+  </div>
+
+  <!-- TABLES -->
+  <div class="section-label">BigQuery Tables (SBP EasyData)</div>
+  <div class="tables-row">
+    <div class="node node-data">
+      <div class="node-label">Table 1</div>
+      <div class="node-title">banks_group_key_variables</div>
+      <div class="node-sub">Deposits · Assets · NPLs · Profit</div>
+    </div>
+    <div class="node node-data">
+      <div class="node-label">Table 2</div>
+      <div class="node-title">total_deposits_scheduled_banks</div>
+      <div class="node-sub">Monthly deposits 2020–2025</div>
+    </div>
+    <div class="node node-data">
+      <div class="node-label">Table 3</div>
+      <div class="node-title">fsi_islamic_banking</div>
+      <div class="node-sub">Islamic banking soundness indicators</div>
+    </div>
+  </div>
+
+  <div class="arrow-down" style="margin-top:12px;">↑ <span class="arrow-label">returns results → agent → natural language answer</span></div>
+
+</div>
+
+<!-- TECH STACK -->
+<div class="divider"></div>
+<div class="section-label">Tech Stack</div>
+<div class="tech-row">
+  <div class="tech-pill">
+    <div class="tech-icon">🤖</div>
+    <span class="tech-name">Google ADK</span>
+    <span class="tech-desc">Agent framework</span>
+  </div>
+  <div class="tech-pill">
+    <div class="tech-icon">✨</div>
+    <span class="tech-name">Gemini 2.0 Flash</span>
+    <span class="tech-desc">LLM backbone</span>
+  </div>
+  <div class="tech-pill">
+    <div class="tech-icon">☁️</div>
+    <span class="tech-name">BigQuery</span>
+    <span class="tech-desc">Data warehouse</span>
+  </div>
+  <div class="tech-pill">
+    <div class="tech-icon">🚀</div>
+    <span class="tech-name">Antigravity IDE</span>
+    <span class="tech-desc">Development & demo</span>
+  </div>
+  <div class="tech-pill">
+    <div class="tech-icon">⚡</div>
+    <span class="tech-name">Agents CLI</span>
+    <span class="tech-desc">Agent skills</span>
+  </div>
+  <div class="tech-pill">
+    <div class="tech-icon">🐍</div>
+    <span class="tech-name">Python</span>
+    <span class="tech-desc">google-cloud-bigquery</span>
+  </div>
+</div>
+
+<div class="kaggle-badge">
+  📊 Data Source: <span>State Bank of Pakistan (SBP) EasyData</span> &nbsp;·&nbsp; 2020–2025 &nbsp;·&nbsp; 3 datasets &nbsp;·&nbsp; Quarterly & Monthly
+</div>
+
+</body>
+</html>
